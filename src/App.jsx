@@ -1,8 +1,15 @@
 import './App.css';
+import { useState } from 'react';
 
 function App() {
+  const [isDarkMode, setIsDarkMode] = useState(true);
+
+  const toggleTheme = () => {
+    setIsDarkMode(!isDarkMode);
+  };
+
   return (
-    <div className="App">
+    <div className={`App ${isDarkMode ? 'dark' : 'light'}`}>
       <header className="App-header">
         <img src="Octocat.png" className="App-logo" alt="logo" />
         <p>
@@ -21,6 +28,9 @@ function App() {
             Learn React
           </a>
         </p>
+        <button onClick={toggleTheme} className="theme-toggle">
+          Switch to {isDarkMode ? 'Light' : 'Dark'} Mode
+        </button>
       </header>
     </div>
   );
